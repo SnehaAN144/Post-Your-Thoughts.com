@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts — New Post</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <header class="site-header">
+      <div class="site-title">posts<span>.</span>app</div>
+    </header>
+
+    <a href="/posts" class="back-link">Back to Feed</a>
+
+    <div class="form-card">
+      <h2 class="form-title">New Post</h2>
+      <p class="form-subtitle">Share what's on your mind.</p>
+
+      <form action="/posts" method="POST">
+
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input
+            class="form-input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="your_handle"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="content">Content</label>
+          <textarea
+            class="form-textarea"
+            id="content"
+            name="content"
+            placeholder="Write something..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+          <a href="/posts" class="btn btn-ghost">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

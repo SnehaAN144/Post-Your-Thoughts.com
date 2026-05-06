@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts — Feed</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <header class="site-header">
+      <div class="site-title">Post Your Thoughts<span>.</span>com</div>
+    </header>
+
+    <div class="section-header">
+      <div>
+        <h1>All Posts <span class="accent">.</span></h1>
+        <div class="stats-bar">
+          <span class="stats-count"><%= posts.length %></span>
+          <span><%= posts.length === 1 ? 'post' : 'posts' %> in feed</span>
+        </div>
+      </div>
+      <a href="/posts/new" class="btn btn-primary">+ New Post</a>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-state-icon">✦</div>
+        <p>No posts yet. Be the first to share something.</p>
+        <a href="/posts/new" class="btn btn-primary">Create a Post</a>
+      </div>
+    <% } else { %>
+      <div class="posts-list">
+        <% for (let post of posts) { %>
+          <div class="post-card">
+            <div class="post-card-header">
+              <span class="post-username"><%= post.username %></span>
+              <span class="post-id-badge"><%= post.id.substring(0, 8) %>…</span>
+            </div>
+            <p class="post-content"><%= post.content %></p>
+            <div class="post-card-actions">
+              <a href="/posts/<%= post.id %>" class="btn btn-secondary">View</a>
+              <a href="/posts/<%= post.id %>/edit" class="btn btn-ghost">Edit</a>
+              <form method="POST" action="/posts/<%= post.id %>?_method=DELETE" style="display:inline;">
+                <button type="submit" class="btn btn-danger"
+                  onclick="return confirm('Delete this post?')">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+
+  </div>
+</body>

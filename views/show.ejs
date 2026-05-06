@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts — <%= post.username %></title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <header class="site-header">
+      <div class="site-title">posts<span>.</span>app</div>
+    </header>
+
+    <a href="/posts" class="back-link">Back to Feed</a>
+
+    <div class="show-card">
+
+      <div class="show-card-header">
+        <div class="show-avatar"><%= post.username.charAt(0).toUpperCase() %></div>
+        <div>
+          <div class="show-username"><span>@</span><%= post.username %></div>
+        </div>
+      </div>
+
+      <div class="show-card-body">
+        <div class="show-meta">
+          <span>Post ID</span>
+          <span class="show-meta-dot">·</span>
+          <span><%= post.id %></span>
+        </div>
+
+        <div class="show-content">
+          <%= post.content %>
+        </div>
+
+        <div class="show-actions">
+          <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary">Edit Post</a>
+          <form method="POST" action="/posts/<%= post.id %>?_method=DELETE" style="display:inline;">
+            <button type="submit" class="btn btn-danger"
+              onclick="return confirm('Delete this post?')">Delete</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</body>
+</html>
