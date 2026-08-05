@@ -5,6 +5,14 @@ A Quora-style CRUD web application built using Node.js, Express.js, EJS, REST AP
 Users can create, view, edit, and delete posts with a modern pink-themed responsive UI.
 
 ---
+---
+
+## 📸Live Demo
+
+Link
+https://restful-blog-app.onrender.com
+
+---
 
 ## 🚀 Features
 
@@ -84,14 +92,6 @@ Open browser:
 ```bash
 http://localhost:8080/posts
 ```
-
----
-
-## 📸 Screenshots
-
-Add your project screenshots here later.
-
----
 
 ## 💡 Future Improvements
 
